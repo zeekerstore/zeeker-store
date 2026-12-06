@@ -167,6 +167,55 @@
         </div>
     </div>
 
+    <!-- Global Website Maintenance Screen -->
+    <div id="maintenance-overlay" class="hidden fixed inset-0 z-[9999] overflow-y-auto bg-[#07101f] text-white">
+      <div class="min-h-full flex items-center justify-center p-4 sm:p-6">
+        <section class="relative w-full max-w-xl overflow-hidden rounded-[2rem] border border-slate-700/70 bg-gradient-to-b from-[#171d2d] to-[#101522] px-5 py-9 sm:px-9 sm:py-11 text-center shadow-[0_25px_100px_rgba(0,0,0,.65)]">
+          <div class="pointer-events-none absolute -top-24 -left-20 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-cyan-400/10 blur-3xl"></div>
+          <div class="relative">
+            <div class="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-300/20 bg-blue-500/10 text-blue-300">
+              <span class="text-3xl font-black tracking-tight">Z</span>
+            </div>
+            <div class="maintenance-orbit mx-auto mb-8 flex h-40 w-40 items-center justify-center rounded-full border border-dashed border-blue-400/40">
+              <div class="maintenance-gear flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-blue-400 to-blue-700 shadow-[0_0_55px_rgba(37,99,235,.45)]">
+                <i class="fa-solid fa-gear text-6xl text-white"></i>
+              </div>
+              <div class="absolute ml-28 mt-24 flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#171d2d] bg-amber-400 text-xl text-slate-950 shadow-lg">
+                <i class="fa-solid fa-wrench"></i>
+              </div>
+            </div>
+            <div class="mx-auto mb-7 inline-flex items-center gap-2 rounded-full border border-amber-300/25 bg-amber-400/10 px-5 py-2 text-xs font-black tracking-[.18em] text-amber-300">
+              <span class="h-2 w-2 animate-pulse rounded-full bg-amber-300"></span> SCHEDULED MAINTENANCE
+            </div>
+            <h1 class="mb-4 text-3xl font-black leading-tight sm:text-4xl">We'll be <span class="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">right back</span></h1>
+            <p class="mb-7 text-base leading-8 text-slate-300 sm:text-lg">
+              🔧 ZEEKER STORE වෙබ් අඩවිය මේ වන විට වැඩිදියුණු කරමින් පවතී. ටික වේලාවකින් නැවත පැමිණෙන්න. ඔබගේ සහයෝගයට ස්තූතියි! ❤️
+            </p>
+            <button id="maintenance-retry" type="button" class="mb-3 flex w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-500 px-5 py-4 text-lg font-black shadow-lg shadow-blue-900/40 transition hover:brightness-110">
+              <i class="fa-solid fa-rotate-right"></i> Retry Now
+            </button>
+            <a href="https://wa.me/94785298593" target="_blank" rel="noopener" class="flex w-full items-center justify-center gap-3 rounded-2xl border border-slate-600/60 bg-white/5 px-5 py-4 text-base font-extrabold text-slate-200 transition hover:bg-white/10">
+              <i class="fa-brands fa-whatsapp text-xl text-green-400"></i> WhatsApp +94 78 529 8593
+            </a>
+            <div class="mt-9 border-t border-slate-700/70 pt-6">
+              <p class="font-black tracking-wide text-white">ZEEKER STORE</p>
+              <p class="mt-2 text-sm leading-6 text-slate-400">Thank you for your patience — we're upgrading to serve you better 💎</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <style>
+      @keyframes zeekerGearSpin { to { transform: rotate(360deg); } }
+      @keyframes zeekerOrbitPulse { 0%,100% { transform: scale(1); opacity:.65; } 50% { transform:scale(1.06); opacity:1; } }
+      .maintenance-gear { animation: zeekerGearSpin 12s linear infinite; }
+      .maintenance-orbit { animation: zeekerOrbitPulse 3s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .maintenance-gear,.maintenance-orbit { animation:none !important; }
+      }
+    </style>
+
     <!-- Authentication / My Account Modal -->
     <div id="account-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
       <section class="w-full max-w-md rounded-3xl border border-slate-700 bg-[#101827] shadow-2xl p-5 sm:p-7 relative">
@@ -199,6 +248,8 @@
           <input id="account-display-name" maxlength="40" placeholder="Enter the name you want to use" class="w-full rounded-xl bg-[#090f1b] border border-slate-700 px-4 py-3 text-white outline-none focus:border-blue-500">
           <button id="save-account-name" class="w-full rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold py-3 transition"><i class="fa-solid fa-floppy-disk mr-2"></i>Save name</button>
           <button id="open-admin-panel" type="button" class="hidden w-full rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black py-3 transition"><i class="fa-solid fa-shield-halved mr-2"></i>Admin Panel — Manage Prices</button>
+          <button id="toggle-maintenance-btn" type="button" class="hidden w-full rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black py-3 transition"><i class="fa-solid fa-screwdriver-wrench mr-2"></i><span id="maintenance-btn-label">Website Maintenance</span></button>
+          <p id="maintenance-admin-status" class="hidden text-xs text-slate-400" aria-live="polite"></p>
           <p id="profile-status" class="text-xs text-slate-400" aria-live="polite">Your name syncs automatically across signed-in sessions.</p>
         </div>
         <p id="auth-message" class="text-sm mt-4 text-center text-amber-300" aria-live="polite"></p>
@@ -1084,6 +1135,28 @@ $("save-account-name").addEventListener("click", async () => {
 });
 
 const ADMIN_EMAIL = "reactkollalite@gmail.com";
+let maintenanceEnabled = false;
+let maintenanceUnsubscribe = null;
+function isCurrentAdmin(){
+  return !!currentUser && String(currentUser.email || "").toLowerCase() === ADMIN_EMAIL;
+}
+function renderMaintenanceState(){
+  const overlay = $("maintenance-overlay");
+  const admin = isCurrentAdmin();
+  // Admin can continue using the site and admin tools while visitors see maintenance.
+  overlay.classList.toggle("hidden", !maintenanceEnabled || admin);
+  const button = $("toggle-maintenance-btn");
+  button.classList.toggle("hidden", !admin);
+  $("maintenance-btn-label").textContent = maintenanceEnabled ? "Stop Website Maintenance" : "Website Maintenance";
+  button.classList.toggle("from-rose-600", maintenanceEnabled);
+  button.classList.toggle("to-red-600", maintenanceEnabled);
+  button.classList.toggle("from-blue-600", !maintenanceEnabled);
+  button.classList.toggle("to-indigo-600", !maintenanceEnabled);
+  $("maintenance-admin-status").classList.toggle("hidden", !admin);
+  $("maintenance-admin-status").textContent = maintenanceEnabled
+    ? "Maintenance is ON — visitors are seeing the maintenance screen."
+    : "Maintenance is OFF — the website is available to everyone.";
+}
 const defaultPriceRows = [
   {key:"ff_0",name:"Weekly Lite Membership",price:130,group:"Free Fire Packages"},
   {key:"ff_1",name:"Weekly Membership",price:570,group:"Free Fire Packages"},
@@ -1139,8 +1212,32 @@ $("admin-price-save").addEventListener("click",async()=>{
   finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Save All Prices';}
 });
 
+$("toggle-maintenance-btn").addEventListener("click", async () => {
+  if (!isCurrentAdmin()) return;
+  const button = $("toggle-maintenance-btn");
+  button.disabled = true;
+  $("maintenance-admin-status").textContent = "Updating maintenance status…";
+  try {
+    await set(ref(db, "maintenanceMode"), !maintenanceEnabled);
+  } catch (error) {
+    $("maintenance-admin-status").textContent =
+      "Could not update. Check Firebase Database Rules: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+$("maintenance-retry").addEventListener("click", () => window.location.reload());
+
+maintenanceUnsubscribe = onValue(ref(db, "maintenanceMode"), snapshot => {
+  maintenanceEnabled = snapshot.val() === true;
+  renderMaintenanceState();
+}, error => {
+  console.warn("Maintenance status sync unavailable:", error);
+});
+
 onAuthStateChanged(auth, user => {
   currentUser = user;
+  renderMaintenanceState();
   $("open-admin-panel").classList.toggle("hidden",!(user&&String(user.email||"").toLowerCase()===ADMIN_EMAIL));
   if (profileUnsubscribe) { profileUnsubscribe(); profileUnsubscribe = null; }
   if (!user) {
